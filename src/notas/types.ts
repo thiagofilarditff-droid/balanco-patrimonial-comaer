@@ -31,5 +31,7 @@ export interface TableData {
   hideAV?: boolean;
   hideAH?: boolean;
   onlyAV?: boolean;
+  /** Quadro de movimentação com valores em branco, a serem preenchidos pelo contador. */
+  movimentacao?: { colunas: string[]; linhas: string[]; total: string };
 }
 

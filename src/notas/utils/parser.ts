@@ -1514,8 +1514,41 @@ Na tabela a seguir, apresentam-se os contratados significativos e o saldo a exec
   const resolvedCurrentDate = result.currentDate || formatDateDDMMYYYY(currentPeriod);
   const resolvedPreviousDate = result.previousDate || formatDateDDMMYYYY(previousPeriod);
 
+  const mesRef = parseInt((resolvedCurrentDate.split('/')[1] || '').trim(), 10);
+  const anoRef = (resolvedCurrentDate.split('/')[2] || '').trim();
+  const ordinais = ['primeiro', 'segundo', 'terceiro', 'quarto'];
+  const trimestre = mesRef >= 1 && mesRef <= 12 ? ordinais[Math.ceil(mesRef / 3) - 1] : '';
+  // Quadro de movimentação de Bens Móveis: valores em branco, preenchidos manualmente pelo contador.
+  const table8Mov: TableData = {
+    title: "Tabela 8A — Bens Móveis — Movimentação Patrimonial",
+    rows: [],
+    total: { rubrica: "Total", atual: 0, anterior: 0, variacao: 0, av: 0 },
+    currentPeriod,
+    previousPeriod,
+    preCommentary: `A tabela a seguir apresenta a movimentação dos bens móveis do COMAER durante o ${trimestre ? trimestre + ' trimestre' : 'período'}${anoRef ? ' de ' + anoRef : ''}:`,
+    movimentacao: {
+      colunas: ["Bens Móveis (Valor Bruto)", "Depreciação Acumulada", "Bens Móveis (Valor Líquido)"],
+      linhas: [
+        "Saldo Inicial",
+        "Aquisições",
+        "Vendas",
+        "Reavaliações",
+        "Incorporações/Desincorporações",
+        "Incorporação por Apreensão/Descoberta/Produção",
+        "Transferências e Reclassificações",
+        "Depreciação/Amortização do Exercício",
+        "Depreciação (Exercícios Anteriores)",
+        "Doações",
+        "Redução ao Valor Recuperável",
+        "Variação Cambial",
+        "Restituições/Indenizações/Ressarcimentos"
+      ],
+      total: "Total"
+    }
+  };
+
   const allTables: TableData[] = [
-    table1, table2, table3, table4, table5, table6, table7, table8, table9, table10,
+    table1, table2, table3, table4, table5, table6, table7, table8, table8Mov, table9, table10,
     table11, table12, table13, table14, table15, table17, table18, table19
   ];
   return allTables.map(t => ({

@@ -53,6 +53,59 @@ export function buildNotesChildren(reports: TableData[]) {
           }));
         }
 
+        if (report.movimentacao) {
+          const mv = report.movimentacao;
+          const b = { style: BorderStyle.SINGLE, size: 6, color: "000000" };
+          const none = { style: BorderStyle.NONE };
+          const run = (text: string, o: { bold?: boolean; color?: string } = {}) =>
+            new TextRun({ text, font: "Times New Roman", size: 20, bold: o.bold, ...(o.color ? { color: o.color } : {}) });
+          const widths = [40, 20, 20, 20];
+          allElements.push(new Paragraph({
+            children: [new TextRun({ text: report.title, bold: true, size: 24, font: "Times New Roman" })],
+            alignment: AlignmentType.LEFT,
+            spacing: { before: 200, after: 0 }
+          }));
+          allElements.push(new Paragraph({
+            children: [new TextRun({ text: "R$ milhares", font: "Times New Roman", size: 20, italics: true })],
+            alignment: AlignmentType.RIGHT,
+            spacing: { after: 0 }
+          }));
+          const header = new DocxTableRow({
+            tableHeader: true,
+            children: ["Movimentação", ...mv.colunas].map((h, i) => new TableCell({
+              width: { size: widths[i], type: WidthType.PERCENTAGE },
+              shading: { fill: "D9E1F2" },
+              verticalAlign: VerticalAlign.CENTER,
+              borders: { top: b, bottom: b, left: none, right: none },
+              children: [new Paragraph({ children: [run(h, { bold: true, color: "000000" })], alignment: AlignmentType.CENTER })]
+            }))
+          });
+          const body = mv.linhas.map(l => new DocxTableRow({
+            children: [l, "", "", ""].map((t, i) => new TableCell({
+              width: { size: widths[i], type: WidthType.PERCENTAGE },
+              children: [new Paragraph({ children: [run(t)], alignment: i === 0 ? AlignmentType.LEFT : AlignmentType.RIGHT })]
+            }))
+          }));
+          const totalRow = new DocxTableRow({
+            children: [mv.total, "", "", ""].map((t, i) => new TableCell({
+              width: { size: widths[i], type: WidthType.PERCENTAGE },
+              shading: { fill: "1F4E79" },
+              children: [new Paragraph({ children: [run(t, { bold: true, color: "FFFFFF" })], alignment: i === 0 ? AlignmentType.LEFT : AlignmentType.RIGHT })]
+            }))
+          });
+          allElements.push(new Table({
+            width: { size: 100, type: WidthType.PERCENTAGE },
+            borders: { top: b, bottom: b, left: none, right: none, insideHorizontal: none, insideVertical: none },
+            rows: [header, ...body, totalRow]
+          }));
+          allElements.push(new Paragraph({
+            children: [new TextRun({ text: "Fonte: SIAFI.", font: "Times New Roman", size: 20, italics: true })],
+            alignment: AlignmentType.LEFT,
+            spacing: { before: 100, after: 400 }
+          }));
+          continue;
+        }
+
         // Table Title: Above table, Times New Roman, 12, Bold, Left Aligned
         allElements.push(new Paragraph({
           children: [new TextRun({ text: report.title, bold: true, size: 24, font: "Times New Roman" })],
