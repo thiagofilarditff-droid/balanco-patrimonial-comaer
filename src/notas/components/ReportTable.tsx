@@ -13,7 +13,7 @@ export function ReportTable({data,onUpdate}:{data:TableData;onUpdate?:(updates:P
  const row=(r:TableRow,key:string,total=false)=><tr key={key} className={total?'word-total':r.isSubtotal?'word-subtotal':''}>
   <td className={r.rubrica.toLowerCase().startsWith('ajuste')?'word-adjustment':''}>{r.rubrica}</td>
   <td>{currency(r.atual)}</td>{!data.onlyAV&&<td>{currency(r.anterior)}</td>}
-  {!data.onlyAV&&!data.hideAH&&<td>{percent(r.variacao)}</td>}{!data.hideAV&&<td>{percent(r.av,total)}</td>}
+  {!data.onlyAV&&!data.hideAH&&<td>{percent(r.variacao)}</td>}{!data.hideAV&&<td>{r.avDash?'-':percent(r.av,total)}</td>}
  </tr>;
  return <article className="word-section">
   {onUpdate&&!editing&&<button className="word-edit no-print" onClick={edit} title="Editar textos desta seção"><Edit2 size={13}/>Editar textos</button>}
@@ -21,7 +21,7 @@ export function ReportTable({data,onUpdate}:{data:TableData;onUpdate?:(updates:P
   <h4 className="word-table-title">{data.title}</h4>
   <p className="word-unit">R$ milhares</p>
   {data.movimentacao?<>
-   <table className="word-table"><colgroup>{[40,20,20,20].map((w,i)=><col key={i} style={{width:`${w}%`}}/>)}</colgroup><thead><tr><th>Movimentação</th>{data.movimentacao.colunas.map(c=><th key={c} style={{textAlign:'center'}}>{c}</th>)}</tr></thead><tbody>{data.movimentacao.linhas.map(l=><tr key={l}><td>{l}</td><td/><td/><td/></tr>)}<tr className="word-total"><td>{data.movimentacao.total}</td><td/><td/><td/></tr></tbody></table>
+   <table className="word-table"><colgroup>{(()=>{const n=data.movimentacao.colunas.length,f=Math.max(28,100-20*n);return [f,...data.movimentacao.colunas.map(()=>(100-f)/n)];})().map((w,i)=><col key={i} style={{width:`${w}%`}}/>)}</colgroup><thead><tr><th>Movimentação</th>{data.movimentacao.colunas.map(c=><th key={c} style={{textAlign:'center'}}>{c}</th>)}</tr></thead><tbody>{data.movimentacao.linhas.map(l=><tr key={l}><td>{l}</td>{data.movimentacao.colunas.map(c=><td key={c}/>)}</tr>)}<tr className="word-total"><td>{data.movimentacao.total}</td>{data.movimentacao.colunas.map(c=><td key={c}/>)}</tr></tbody></table>
    <p className="word-source">Fonte: SIAFI.</p>
   </>:<>
   <table className="word-table"><colgroup>{widths.map((w,i)=><col key={i} style={{width:`${w}%`}}/>)}</colgroup><thead><tr><th>Rubrica</th><th>{formatDateDDMMYYYY(data.currentDate||data.currentPeriod)}</th>{!data.onlyAV&&<th>{formatDateDDMMYYYY(data.previousDate||data.previousPeriod)}</th>}{!data.onlyAV&&!data.hideAH&&<th>AH (%)</th>}{!data.hideAV&&<th>AV (%)</th>}</tr></thead><tbody>{data.rows.map((r,i)=>row(r,String(i)))}{data.subtotals?.map((r,i)=>row({...r,isSubtotal:true},`sub-${i}`))}{row(data.total,'total',true)}</tbody></table>

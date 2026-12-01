@@ -14,6 +14,8 @@ export interface TableRow {
   av: number;
   nota?: string;
   isSubtotal?: boolean;
+  /** Exibe "-" na coluna AV (%). */
+  avDash?: boolean;
 }
 
 export interface TableData {

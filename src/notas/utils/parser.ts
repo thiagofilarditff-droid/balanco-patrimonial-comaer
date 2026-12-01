@@ -862,7 +862,7 @@ A composição do grupo de Bens Imóveis, com saldo total de ${formatCurrencySim
 
   const totalAtual9 = t9Rows.reduce((acc, r) => acc + r.atual, 0);
   const table9: TableData = {
-    title: "Tabela 9: Bens Imóveis - composição",
+    title: "Tabela 10: Bens Imóveis - composição",
     rows: t9Rows.map(r => ({ ...r, av: Math.abs(totalAtual9) > 0.001 ? (r.atual / totalAtual9) * 100 : 0 })),
     total: {
       rubrica: "TOTAL BENS IMÓVEIS (LÍQUIDO)",
@@ -922,7 +922,7 @@ Os ${mostRepBI?.rubrica || 'Bens imóveis'}, principal componente do grupo, apre
   });
 
   const table10: TableData = {
-    title: "Tabela 10: Bens Intangíveis - composição",
+    title: "Tabela 13: Bens Intangíveis - composição",
     rows: t10Rows.map(r => ({ ...r, av: Math.abs(totalAtual10) > 0.001 ? (r.atual / totalAtual10) * 100 : 0 })),
     total: {
       rubrica: "TOTAL INTANGÍVEL (LÍQUIDO)",
@@ -989,7 +989,7 @@ Os ${mostRepBI?.rubrica || 'Bens imóveis'}, principal componente do grupo, apre
   const totalAnterior11 = t11Rows.reduce((acc, r) => acc + r.anterior, 0);
 
   const table11: TableData = {
-    title: "Tabela 11: Obrigações Trabalhistas, Previdenciárias e Assistenciais - composição",
+    title: "Tabela 15: Obrigações Trabalhistas, Previdenciárias e Assistenciais - composição",
     rows: t11Rows.map(r => ({ ...r, av: Math.abs(totalAtual11) > 0.001 ? (r.atual / totalAtual11) * 100 : 0 })),
     total: {
       rubrica: "TOTAL OBRIGAÇÕES",
@@ -1047,7 +1047,7 @@ Os ${mostRepBI?.rubrica || 'Bens imóveis'}, principal componente do grupo, apre
   const totalAnterior12 = t12Rows.reduce((acc, r) => acc + r.anterior, 0);
 
   const table12: TableData = {
-    title: "Tabela 12: Empréstimos e Financiamentos (CP e LP) - composição",
+    title: "Tabela 16: Empréstimos e Financiamentos (CP e LP) - composição",
     rows: t12Rows.map(r => ({ ...r, av: Math.abs(totalAtual12) > 0.001 ? (r.atual / totalAtual12) * 100 : 0 })),
     total: {
       rubrica: "TOTAL EMPRÉSTIMOS E FINANCIAMENTOS",
@@ -1116,7 +1116,7 @@ Os valores são atualizados por variação cambial e com base nas orientações 
   const totalAnterior14 = t14Rows.reduce((acc, r) => acc + r.anterior, 0);
 
   const table14: TableData = {
-    title: "Tabela 14: Demais Obrigações a Curto Prazo – composição",
+    title: "Tabela 18: Demais Obrigações a Curto Prazo – composição",
     rows: t14Rows.map(r => ({ ...r, av: Math.abs(totalAtual14) > 0.001 ? (r.atual / totalAtual14) * 100 : 0 })),
     total: {
       rubrica: "TOTAL DEMAIS OBRIGAÇÕES",
@@ -1207,7 +1207,7 @@ Os valores são atualizados por variação cambial e com base nas orientações 
   }
 
   const table13: TableData = {
-    title: "Tabela 13: Fornecedores e Contas a Pagar – Por Contratado",
+    title: "Tabela 17: Fornecedores e Contas a Pagar – Por Contratado",
     rows: finalT13Rows,
     total: {
       rubrica: "TOTAL FORNECEDORES",
@@ -1317,7 +1317,7 @@ Os valores são atualizados por variação cambial e com base nas orientações 
   ];
 
   const table15: TableData = {
-    title: "Tabela 15: Provisões de Benefícios com Militares – composição",
+    title: "Tabela 19: Provisões de Benefícios com Militares – composição",
     rows: t15Rows,
     total: {
       rubrica: "TOTAL GERAL",
@@ -1334,7 +1334,7 @@ O processo de contabilização das provisões atuariais observa os procedimentos
 Os valores registrados refletem estimativas atuariais elaboradas com base em premissas biométricas, demográficas, financeiras e econômicas, considerando metodologia de cálculo atuarial apropriada para mensuração das obrigações de longo prazo assumidas pela Administração Pública.
 No primeiro trimestre de 2026, não houve alterações relevantes nas premissas atuariais utilizadas em relação ao encerramento do exercício de 2025 que impactassem significativamente os saldos das provisões atuariais do COMAER.
 A variação observada nas provisões de curto prazo decorre, principalmente, da padronização promovida pela referida Nota Técnica do Ministério da Defesa, a qual orienta que, para fins de pagamento mensal dos benefícios, os valores sejam reclassificados da conta contábil de provisões para a conta de salários e remunerações, conforme a exigibilidade dos dispêndios no curto prazo.
-A composição das provisões atuariais encontra-se demonstrada na Tabela 15`,
+A composição das provisões atuariais encontra-se demonstrada na Tabela 19`,
     commentary: `As informações complementares referentes às metodologias atuariais, premissas adotadas, critérios de mensuração, estudos técnicos, memórias de cálculo e demais detalhamentos das provisões atuariais encontram-se apresentadas de forma completa nas Demonstrações Contábeis do exercício encerrado em 31 de dezembro de 2025.`
   };
 
@@ -1371,7 +1371,7 @@ A composição das provisões atuariais encontra-se demonstrada na Tabela 15`,
   const totalAnterior17 = t17Rows.reduce((acc, r) => acc + r.anterior, 0);
 
   const table17: TableData = {
-    title: "Tabela 17: Demais Reservas – Composição",
+    title: "Tabela 20: Demais Reservas – Composição",
     rows: t17Rows,
     total: {
       rubrica: "TOTAL GERAL",
@@ -1413,7 +1413,7 @@ A composição das provisões atuariais encontra-se demonstrada na Tabela 15`,
   })).sort((a, b) => b.atual - a.atual);
 
   const table18: TableData = {
-    title: "Tabela 18: Obrigações Contratuais – Composição",
+    title: "Tabela 21: Obrigações Contratuais – Composição",
     rows: t18Rows,
     total: {
       rubrica: "TOTAL GERAL",
@@ -1495,7 +1495,7 @@ Na tabela a seguir, apresentam-se os contratados significativos e o saldo a exec
   }
 
   const table19: TableData = {
-    title: "Tabela 19: Obrigações Contratuais – Por Contratado",
+    title: "Tabela 22: Obrigações Contratuais – Por Contratado",
     rows: finalT19Rows,
     total: {
       rubrica: "TOTAL GERAL",
@@ -1518,37 +1518,106 @@ Na tabela a seguir, apresentam-se os contratados significativos e o saldo a exec
   const anoRef = (resolvedCurrentDate.split('/')[2] || '').trim();
   const ordinais = ['primeiro', 'segundo', 'terceiro', 'quarto'];
   const trimestre = mesRef >= 1 && mesRef <= 12 ? ordinais[Math.ceil(mesRef / 3) - 1] : '';
-  // Quadro de movimentação de Bens Móveis: valores em branco, preenchidos manualmente pelo contador.
-  const table8Mov: TableData = {
-    title: "Tabela 8A — Bens Móveis — Movimentação Patrimonial",
+  const movimentacao = (title: string, colunas: string[], linhas: string[], total: string, preCommentary?: string): TableData => ({
+    title,
     rows: [],
-    total: { rubrica: "Total", atual: 0, anterior: 0, variacao: 0, av: 0 },
+    total: { rubrica: total, atual: 0, anterior: 0, variacao: 0, av: 0 },
     currentPeriod,
     previousPeriod,
-    preCommentary: `A tabela a seguir apresenta a movimentação dos bens móveis do COMAER durante o ${trimestre ? trimestre + ' trimestre' : 'período'}${anoRef ? ' de ' + anoRef : ''}:`,
-    movimentacao: {
-      colunas: ["Bens Móveis (Valor Bruto)", "Depreciação Acumulada", "Bens Móveis (Valor Líquido)"],
-      linhas: [
-        "Saldo Inicial",
-        "Aquisições",
-        "Vendas",
-        "Reavaliações",
-        "Incorporações/Desincorporações",
-        "Incorporação por Apreensão/Descoberta/Produção",
-        "Transferências e Reclassificações",
-        "Depreciação/Amortização do Exercício",
-        "Depreciação (Exercícios Anteriores)",
-        "Doações",
-        "Redução ao Valor Recuperável",
-        "Variação Cambial",
-        "Restituições/Indenizações/Ressarcimentos"
-      ],
-      total: "Total"
-    }
+    ...(preCommentary ? { preCommentary } : {}),
+    movimentacao: { colunas, linhas, total }
+  });
+
+  // Quadros de movimentação: valores em branco, preenchidos manualmente pelo contador.
+  const table9Mov = movimentacao(
+    "Tabela 9 — Bens Móveis — Movimentação Patrimonial",
+    ["Bens Móveis (Valor Bruto)", "Depreciação Acumulada", "Bens Móveis (Valor Líquido)"],
+    [
+      "Saldo Inicial",
+      "Aquisições",
+      "Vendas",
+      "Reavaliações",
+      "Incorporações/Desincorporações",
+      "Incorporação por Apreensão/Descoberta/Produção",
+      "Transferências e Reclassificações",
+      "Depreciação/Amortização do Exercício",
+      "Depreciação (Exercícios Anteriores)",
+      "Doações",
+      "Redução ao Valor Recuperável",
+      "Variação Cambial",
+      "Restituições/Indenizações/Ressarcimentos"
+    ],
+    "Total",
+    `A tabela a seguir apresenta a movimentação dos bens móveis do COMAER durante o ${trimestre ? trimestre + ' trimestre' : 'período'}${anoRef ? ' de ' + anoRef : ''}:`
+  );
+
+  // --- TABELA 11 --- (Bens Imóveis Reclassificados para Investimentos - composição)
+  const sumConta = (prefix: string, field: 'saldoAtual' | 'saldoAnterior') =>
+    balances.filter(b => b.conta.startsWith(prefix)).reduce((acc, b) => acc + b[field], 0);
+  const terrenosAtual = sumConta("122210201", 'saldoAtual');
+  const terrenosAnterior = sumConta("122210201", 'saldoAnterior');
+  const edificiosAtual = sumConta("122210202", 'saldoAtual');
+  const edificiosAnterior = sumConta("122210202", 'saldoAnterior');
+  const depAtual = -Math.abs(sumConta("122810100", 'saldoAtual'));
+  const depAnterior = -Math.abs(sumConta("122810100", 'saldoAnterior'));
+  const totalAtualRecl = terrenosAtual + edificiosAtual + depAtual;
+  const totalAnteriorRecl = terrenosAnterior + edificiosAnterior + depAnterior;
+  const avRecl = (v: number) => Math.abs(totalAtualRecl) > 0.001 ? (v / totalAtualRecl) * 100 : 0;
+  const table11Reclass: TableData = {
+    title: "Tabela 11 — Bens Imóveis Reclassificados para Investimentos — Composição",
+    rows: [
+      { rubrica: "Terrenos", atual: terrenosAtual, anterior: terrenosAnterior, variacao: 0, av: avRecl(terrenosAtual) },
+      { rubrica: "Edifícios", atual: edificiosAtual, anterior: edificiosAnterior, variacao: 0, av: avRecl(edificiosAtual) },
+      { rubrica: "Depreciação Acumulada", atual: depAtual, anterior: depAnterior, variacao: 0, av: 0, avDash: true }
+    ],
+    total: { rubrica: "Total Geral:", atual: totalAtualRecl, anterior: totalAnteriorRecl, variacao: 0, av: 100 },
+    onlyAV: true,
+    currentPeriod,
+    previousPeriod
   };
 
+  const table12Evol = movimentacao(
+    "Tabela 12 — Bens Imóveis — Evolução dos Saldos e Movimentações",
+    ["Bens Imóveis", "Depreciação Acumulada", "Total"],
+    [
+      "Saldo Inicial",
+      "Aquisições",
+      "Reavaliações",
+      "Incorporações/Desincorporações",
+      "Transferências e Reclassificações",
+      "Depreciação/Amortização do Exercício",
+      "Depreciação (Exercícios Anteriores)",
+      "Ajustes de Exercícios Anteriores",
+      "Depreciação Bens de Uso Especial",
+      "Estorno de Depreciação Bens de Uso Especial",
+      "Outros"
+    ],
+    "Total Geral"
+  );
+
+  const table14Evol = movimentacao(
+    "Tabela 14 — Ativo Intangível — Evolução dos Saldos e Movimentações",
+    ["Vida Útil Definida", "Vida Útil Indefinida", "Desenvolvimento", "Amortização Acumulada", "Total"],
+    [
+      "Saldo Inicial",
+      "Aquisições",
+      "Transferências e Reclassificações",
+      "Doações",
+      "Incorporações/Desincorporações",
+      "Reclas. Int em Desenvolvimento",
+      "Reg. Valor Int P/Reaval",
+      "Tranf. Int entre UG",
+      "Estorno Int entre UG",
+      "Amortização do Exercício",
+      "Baixa Amort. Apur Valor Líquido",
+      "Ajustes de Exercícios Anteriores"
+    ],
+    "Total Geral"
+  );
+
   const allTables: TableData[] = [
-    table1, table2, table3, table4, table5, table6, table7, table8, table8Mov, table9, table10,
+    table1, table2, table3, table4, table5, table6, table7, table8, table9Mov,
+    table9, table11Reclass, table12Evol, table10, table14Evol,
     table11, table12, table13, table14, table15, table17, table18, table19
   ];
   return allTables.map(t => ({

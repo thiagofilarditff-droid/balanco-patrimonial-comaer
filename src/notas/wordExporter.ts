@@ -59,7 +59,9 @@ export function buildNotesChildren(reports: TableData[]) {
           const none = { style: BorderStyle.NONE };
           const run = (text: string, o: { bold?: boolean; color?: string } = {}) =>
             new TextRun({ text, font: "Times New Roman", size: 20, bold: o.bold, ...(o.color ? { color: o.color } : {}) });
-          const widths = [40, 20, 20, 20];
+          const nCols = mv.colunas.length;
+          const first = Math.max(28, 100 - 20 * nCols);
+          const widths = [first, ...mv.colunas.map(() => (100 - first) / nCols)];
           allElements.push(new Paragraph({
             children: [new TextRun({ text: report.title, bold: true, size: 24, font: "Times New Roman" })],
             alignment: AlignmentType.LEFT,
@@ -81,13 +83,13 @@ export function buildNotesChildren(reports: TableData[]) {
             }))
           });
           const body = mv.linhas.map(l => new DocxTableRow({
-            children: [l, "", "", ""].map((t, i) => new TableCell({
+            children: [l, ...mv.colunas.map(() => "")].map((t, i) => new TableCell({
               width: { size: widths[i], type: WidthType.PERCENTAGE },
               children: [new Paragraph({ children: [run(t)], alignment: i === 0 ? AlignmentType.LEFT : AlignmentType.RIGHT })]
             }))
           }));
           const totalRow = new DocxTableRow({
-            children: [mv.total, "", "", ""].map((t, i) => new TableCell({
+            children: [mv.total, ...mv.colunas.map(() => "")].map((t, i) => new TableCell({
               width: { size: widths[i], type: WidthType.PERCENTAGE },
               shading: { fill: "1F4E79" },
               children: [new Paragraph({ children: [run(t, { bold: true, color: "FFFFFF" })], alignment: i === 0 ? AlignmentType.LEFT : AlignmentType.RIGHT })]
@@ -146,7 +148,8 @@ export function buildNotesChildren(reports: TableData[]) {
           isBold = false,
           isItalic = false,
           bgColor?: string,
-          textColor?: string
+          textColor?: string,
+          avDash = false
         ) => {
           const cells: TableCell[] = [];
           const textProps = {
@@ -196,7 +199,7 @@ export function buildNotesChildren(reports: TableData[]) {
             cells.push(new TableCell({
               width: { size: colWidths[avColIdx], type: WidthType.PERCENTAGE },
               shading: cellShading,
-              children: [new Paragraph({ children: [new TextRun({ ...textProps, text: av !== undefined && !isNaN(av) ? formatPercentWord(av, isBold && Math.abs((av || 0) - 100) < 0.01) : "" })], alignment: AlignmentType.RIGHT })]
+              children: [new Paragraph({ children: [new TextRun({ ...textProps, text: avDash ? "-" : av !== undefined && !isNaN(av) ? formatPercentWord(av, isBold && Math.abs((av || 0) - 100) < 0.01) : "" })], alignment: AlignmentType.RIGHT })]
             }));
           }
 
@@ -268,7 +271,10 @@ export function buildNotesChildren(reports: TableData[]) {
                 row.variacao,
                 row.av,
                 !!row.isSubtotal,
-                !!row.isSubtotal
+                !!row.isSubtotal,
+                undefined,
+                undefined,
+                !!row.avDash
               )
             })),
             // Subtotals
