@@ -17,7 +17,8 @@ export function ReportTable({data,onUpdate}:{data:TableData;onUpdate?:(updates:P
  </tr>;
  return <article className="word-section">
   {onUpdate&&!editing&&<button className="word-edit no-print" onClick={edit} title="Editar textos desta seção"><Edit2 size={13}/>Editar textos</button>}
-  {editing?<div className="word-editor no-print">{([['noteTitle','Título da nota'],['preCommentary','Texto introdutório'],['commentary','Comentário']] as const).map(([key,label])=><label key={key}>{label}<textarea value={draft[key]} rows={key==='noteTitle'?2:5} onChange={e=>setDraft({...draft,[key]:e.target.value})}/></label>)}<div className="flex gap-2"><button className="action" onClick={()=>{onUpdate?.(draft);setEditing(false);}}>Salvar</button><button className="action secondary" onClick={()=>setEditing(false)}>Cancelar</button></div></div>:<>{data.noteTitle&&<h3 className="word-note-title">{data.noteTitle}</h3>}{data.preCommentary&&<p className="word-prose">{data.preCommentary}</p>}</>}
+  {editing?<div className="word-editor no-print">{([['noteTitle','Título da nota'],['preCommentary','Texto introdutório'],['commentary','Comentário']] as const).map(([key,label])=><label key={key}>{label}<textarea value={draft[key]} rows={key==='noteTitle'?2:5} onChange={e=>setDraft({...draft,[key]:e.target.value})}/></label>)}<div className="flex gap-2"><button className="action" onClick={()=>{onUpdate?.(draft);setEditing(false);}}>Salvar</button><button className="action secondary" onClick={()=>setEditing(false)}>Cancelar</button></div></div>:<>{data.noteTitle&&<h3 className="word-note-title">{data.noteTitle}</h3>}{data.preCommentary&&(data.textOnly?data.preCommentary.split('\n').filter(l=>l.trim()).map((l,i)=><p key={i} className="word-prose">{l}</p>):<p className="word-prose">{data.preCommentary}</p>)}</>}
+  {data.textOnly?null:<>
   <h4 className="word-table-title">{data.title}</h4>
   <p className="word-unit">R$ milhares</p>
   {data.movimentacao?<>
@@ -26,6 +27,7 @@ export function ReportTable({data,onUpdate}:{data:TableData;onUpdate?:(updates:P
   </>:<>
   <table className="word-table"><colgroup>{widths.map((w,i)=><col key={i} style={{width:`${w}%`}}/>)}</colgroup><thead><tr><th>Rubrica</th><th>{formatDateDDMMYYYY(data.currentDate||data.currentPeriod)}</th>{!data.onlyAV&&<th>{formatDateDDMMYYYY(data.previousDate||data.previousPeriod)}</th>}{!data.onlyAV&&!data.hideAH&&<th>AH (%)</th>}{!data.hideAV&&<th>AV (%)</th>}</tr></thead><tbody>{data.rows.map((r,i)=>row(r,String(i)))}{data.subtotals?.map((r,i)=>row({...r,isSubtotal:true},`sub-${i}`))}{row(data.total,'total',true)}</tbody></table>
   <p className="word-source">Fonte: SIAFI.</p>
+  </>}
   </>}
   {!editing&&data.commentary&&<p className="word-prose">{data.commentary}</p>}
  </article>;

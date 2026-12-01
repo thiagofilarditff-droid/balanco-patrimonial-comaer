@@ -44,6 +44,17 @@ export function buildNotesChildren(reports: TableData[]) {
           }));
         }
 
+        if (report.textOnly) {
+          (report.preCommentary || "").split("\n").filter(l => l.trim()).forEach(linha => {
+            allElements.push(new Paragraph({
+              children: [new TextRun({ text: linha, font: "Times New Roman", size: 24 })],
+              alignment: AlignmentType.JUSTIFIED,
+              spacing: { after: 200 }
+            }));
+          });
+          continue;
+        }
+
         // Pre-Commentary text (if any)
         if (report.preCommentary) {
           allElements.push(new Paragraph({

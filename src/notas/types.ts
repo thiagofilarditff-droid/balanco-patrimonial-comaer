@@ -33,6 +33,8 @@ export interface TableData {
   hideAV?: boolean;
   hideAH?: boolean;
   onlyAV?: boolean;
+  /** Nota apenas com texto (sem tabela). O corpo fica em preCommentary, um parágrafo por linha. */
+  textOnly?: boolean;
   /** Quadro de movimentação com valores em branco, a serem preenchidos pelo contador. */
   movimentacao?: { colunas: string[]; linhas: string[]; total: string };
 }

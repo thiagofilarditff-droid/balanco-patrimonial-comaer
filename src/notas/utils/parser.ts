@@ -1615,11 +1615,57 @@ Na tabela a seguir, apresentam-se os contratados significativos e o saldo a exec
     "Total Geral"
   );
 
+  const ratificacao = "Texto sujeito a ratificação pelo contador.";
+  const textoDemaisObrigacoesLP: TableData = {
+    title: "Demais Obrigações a Longo Prazo",
+    rows: [],
+    total: { rubrica: "", atual: 0, anterior: 0, variacao: 0, av: 0 },
+    currentPeriod,
+    previousPeriod,
+    textOnly: true,
+    noteTitle: "Nota Explicativa 12: Demais Obrigações a Longo Prazo",
+    preCommentary: [
+      `O subgrupo Demais Obrigações a Longo Prazo é composto por valores registrados na conta contábil Depósitos e Cauções Recebidos, totalizando R$ xxxx milhão no ${trimestre ? trimestre + ' trimestre' : 'período'}${anoRef ? ' de ' + anoRef : ''}.`,
+      "Essa rubrica registra as obrigações exigíveis decorrentes do recebimento de depósitos e cauções mantidos como garantia de contratos e outros instrumentos firmados por Unidades Gestoras do Comando da Aeronáutica. Esses valores visam a resguardar o cumprimento das obrigações assumidas por terceiros nas contratações administrativas, permanecendo registrados no Passivo até o encerramento contratual e a devida restituição ao depositante.",
+      "Esses valores são classificados como de longo prazo por sua natureza vinculada ao prazo de vigência contratual, que, em muitos casos, ultrapassa o exercício financeiro seguinte.",
+      ratificacao
+    ].join("\n")
+  };
+  const textoAjustesAvaliacao: TableData = {
+    title: "Ajustes de Avaliação Patrimonial",
+    rows: [],
+    total: { rubrica: "", atual: 0, anterior: 0, variacao: 0, av: 0 },
+    currentPeriod,
+    previousPeriod,
+    textOnly: true,
+    noteTitle: "Nota Explicativa 13: Ajustes de Avaliação Patrimonial",
+    preCommentary: [
+      "O saldo negativo de R$ XXXX bilhões registrado em Ajustes de Avaliação Patrimonial permanece inalterado desde o encerramento do exercício de 2025. Esse subgrupo é utilizado para reconhecer determinadas variações no valor de ativos e passivos diretamente no Patrimônio Líquido, conforme os critérios estabelecidos nas Normas Brasileiras de Contabilidade Aplicadas ao Setor Público (NBC TSP).",
+      "Os saldos registrados decorrem, principalmente, de ganhos e perdas atuariais relacionados às obrigações de benefícios a empregados, reconhecidos diretamente no Patrimônio Líquido, conforme os itens 59 e 122 da NBC TSP 15 (R1) — Benefícios a Empregados.",
+      "Os ajustes reconhecidos em 2025 compreendem alterações nas premissas atuariais, especialmente nas taxas de desconto, e ajustes pela experiência, decorrentes das diferenças entre os eventos efetivamente observados e as estimativas anteriormente adotadas, nos termos do item 130 da referida norma.",
+      ratificacao
+    ].join("\n")
+  };
+
   const allTables: TableData[] = [
     table1, table2, table3, table4, table5, table6, table7, table8, table9Mov,
     table9, table11Reclass, table12Evol, table10, table14Evol,
-    table11, table12, table13, table14, table15, table17, table18, table19
+    table11, table12, table13, table14, table15, textoDemaisObrigacoesLP, textoAjustesAvaliacao, table17, table18, table19
   ];
+  // Numeração automática das notas explicativas, na ordem do documento.
+  // Tabelas da mesma nota (mesmo nome antes de " – ") compartilham o número.
+  let numeroNota = 0;
+  let ultimaNota = '';
+  allTables.forEach(t => {
+    const m = t.noteTitle?.match(/^Nota Explicativa \d+:\s*(.*)$/);
+    if (!m) return;
+    const nome = m[1];
+    const chave = nome.split(' – ')[0].trim();
+    if (chave !== ultimaNota) numeroNota++;
+    ultimaNota = chave;
+    t.noteTitle = `Nota Explicativa ${numeroNota}: ${nome}`;
+  });
+
   return allTables.map(t => ({
     ...t,
     currentDate: t.currentDate || resolvedCurrentDate,
