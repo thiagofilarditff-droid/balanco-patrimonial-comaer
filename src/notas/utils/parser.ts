@@ -1599,7 +1599,7 @@ Na tabela a seguir, apresentam-se os contratados significativos e o saldo a exec
   const resolvedPreviousDate = result.previousDate || formatDateDDMMYYYY(previousPeriod);
 
   const allTables: TableData[] = [
-    table0, table1, table2, table3, table4, table5, table6, table7, table8, table9, table10,
+    table1, table2, table3, table4, table5, table6, table7, table8, table9, table10,
     table11, table12, table13, table14, table15, table17, table18, table19
   ];
   return allTables.map(t => ({
