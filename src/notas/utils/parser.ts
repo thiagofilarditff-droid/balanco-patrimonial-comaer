@@ -510,35 +510,6 @@ export const generateReports = (result: ParseResult): TableData[] => {
     previousPeriod
   );
 
-  // --- ASSEMBLE BALANCE SHEET (Summary Table) ---
-  const balanceSheetRows: TableRow[] = [
-    { ...table1Detail.total, rubrica: "Caixa e Equivalentes de Caixa", nota: "1", av: 0 },
-    { ...table4Raw.total, rubrica: "Créditos a Curto Prazo", nota: "2", av: 0 },
-    { ...table5Detail.total, rubrica: "Estoques", nota: "3", av: 0 },
-    { ...table6Raw.total, rubrica: "Ativo Realizável a Longo Prazo", nota: "4", av: 0 }
-  ];
-
-  const totalAtivoAtual = balanceSheetRows.reduce((acc, r) => acc + r.atual, 0);
-  const table0 = {
-    title: "Ativo - Resumo",
-    rows: balanceSheetRows.map(r => ({
-      ...r,
-      av: Math.abs(totalAtivoAtual) > 0 ? (r.atual / totalAtivoAtual) * 100 : 0
-    })).sort((a, b) => b.atual - a.atual),
-    total: {
-      rubrica: "TOTAL DO ATIVO",
-      atual: totalAtivoAtual,
-      anterior: balanceSheetRows.reduce((acc, r) => acc + r.anterior, 0),
-      variacao: 0, 
-      av: 100
-    },
-    currentPeriod,
-    previousPeriod,
-    noteTitle: "A demonstração do Ativo compreende os bens e direitos que são controlados pela entidade como resultado de eventos passados e dos quais se espera que fluam benefícios econômicos futuros ou potencial de serviços.",
-    preCommentary: "Abaixo apresentamos o resumo do Ativo circulante e não circulante, com referências às suas respectivas Notas Explicativas."
-  };
-  table0.total.variacao = Math.abs(table0.total.anterior) > 0 ? ((table0.total.atual - table0.total.anterior) / Math.abs(table0.total.anterior)) * 100 : 0;
-
   // Now restore all previous details and commentaries...
   const table1 = table1Detail;
   table1.noteTitle = "Nota Explicativa 1: Caixa e Equivalente de Caixa";
@@ -1366,61 +1337,6 @@ A variação observada nas provisões de curto prazo decorre, principalmente, da
 A composição das provisões atuariais encontra-se demonstrada na Tabela 15`,
     commentary: `As informações complementares referentes às metodologias atuariais, premissas adotadas, critérios de mensuração, estudos técnicos, memórias de cálculo e demais detalhamentos das provisões atuariais encontram-se apresentadas de forma completa nas Demonstrações Contábeis do exercício encerrado em 31 de dezembro de 2025.`
   };
-
-  // Re-calculate Table 0 summary with all finalized groups
-  const ativoItems = [
-    { ...table1.total, rubrica: "Caixa e Equivalentes de Caixa", nota: "1", av: 0 },
-    { ...table4.total, rubrica: "Créditos a Curto Prazo", nota: "2", av: 0 },
-    { ...table5.total, rubrica: "Estoques", nota: "3", av: 0 },
-    { ...table6.total, rubrica: "Ativo Realizável a Longo Prazo", nota: "4", av: 0 },
-    { ...table7.total, rubrica: "Imobilizado", nota: "5", av: 0 },
-    { ...table10.total, rubrica: "Intangível", nota: "6", av: 0 }
-  ];
-
-  const passivoItems = [
-    { ...table11.total, rubrica: "Obrigações Trabalhistas", nota: "7", av: 0 },
-    { ...table12.total, rubrica: "Empréstimos e Financiamentos", nota: "8", av: 0 },
-    { ...table13.total, rubrica: "Fornecedores a Pagar", nota: "9", av: 0 },
-    { ...table14.total, rubrica: "Demais Obrigações a Curto Prazo", nota: "10", av: 0 },
-    { ...table15.total, rubrica: "Provisões Atuariais", nota: "11", av: 0 }
-  ];
-
-  const totalAtivoFinalAtual = ativoItems.reduce((acc, r) => acc + r.atual, 0);
-  const totalAtivoFinalAnterior = ativoItems.reduce((acc, r) => acc + r.anterior, 0);
-  const totalPassivoFinalAtual = passivoItems.reduce((acc, r) => acc + r.atual, 0);
-  const totalPassivoFinalAnterior = passivoItems.reduce((acc, r) => acc + r.anterior, 0);
-
-  const totalGlobalAtual = totalAtivoFinalAtual + totalPassivoFinalAtual;
-
-  table0.rows = [
-    ...ativoItems.map(r => ({ ...r, av: Math.abs(totalAtivoFinalAtual) > 0.001 ? (r.atual / totalAtivoFinalAtual) * 100 : 0 })),
-    { 
-      rubrica: "TOTAL DO ATIVO", 
-      atual: totalAtivoFinalAtual, 
-      anterior: totalAtivoFinalAnterior, 
-      variacao: Math.abs(totalAtivoFinalAnterior) > 0.001 ? ((totalAtivoFinalAtual - totalAtivoFinalAnterior) / Math.abs(totalAtivoFinalAnterior)) * 100 : 0, 
-      av: 100, 
-      isSubtotal: true 
-    },
-    ...passivoItems.map(r => ({ ...r, av: Math.abs(totalPassivoFinalAtual) > 0.001 ? (r.atual / totalPassivoFinalAtual) * 100 : 0 })),
-    { 
-      rubrica: "TOTAL DO PASSIVO", 
-      atual: totalPassivoFinalAtual, 
-      anterior: totalPassivoFinalAnterior, 
-      variacao: Math.abs(totalPassivoFinalAnterior) > 0.001 ? ((totalPassivoFinalAtual - totalPassivoFinalAnterior) / Math.abs(totalPassivoFinalAnterior)) * 100 : 0, 
-      av: 100, 
-      isSubtotal: true 
-    }
-  ];
-
-  table0.total = {
-    rubrica: "TOTAL GERAL (ATIVO + PASSIVO)",
-    atual: totalGlobalAtual,
-    anterior: totalAtivoFinalAnterior + totalPassivoFinalAnterior,
-    variacao: 0,
-    av: 100
-  };
-  table0.total.variacao = Math.abs(table0.total.anterior) > 0.001 ? ((table0.total.atual - table0.total.anterior) / Math.abs(table0.total.anterior)) * 100 : 0;
 
   // --- TABELA 17 --- (Demais Reservas - Composição)
   const t17Rules = [
