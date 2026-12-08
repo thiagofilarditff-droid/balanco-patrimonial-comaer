@@ -328,7 +328,7 @@ export const aggregateBalancesByAccount = (
   return Array.from(map.values());
 };
 
-const calculateTableData = (
+export const calculateTableData = (
   title: string,
   balances: AccountingBalance[],
   rules: { label: string; matcher: (b: AccountingBalance) => boolean }[],
@@ -1652,19 +1652,7 @@ Na tabela a seguir, apresentam-se os contratados significativos e o saldo a exec
     table9, table11Reclass, table12Evol, table10, table14Evol,
     table11, table12, table13, table14, table15, textoDemaisObrigacoesLP, textoAjustesAvaliacao, table17, table18, table19
   ];
-  // Numeração automática das notas explicativas, na ordem do documento.
-  // Tabelas da mesma nota (mesmo nome antes de " – ") compartilham o número.
-  let numeroNota = 0;
-  let ultimaNota = '';
-  allTables.forEach(t => {
-    const m = t.noteTitle?.match(/^Nota Explicativa \d+:\s*(.*)$/);
-    if (!m) return;
-    const nome = m[1];
-    const chave = nome.split(' – ')[0].trim();
-    if (chave !== ultimaNota) numeroNota++;
-    ultimaNota = chave;
-    t.noteTitle = `Nota Explicativa ${numeroNota}: ${nome}`;
-  });
+  renumberNotes(allTables);
 
   return allTables.map(t => ({
     ...t,
@@ -1673,3 +1661,30 @@ Na tabela a seguir, apresentam-se os contratados significativos e o saldo a exec
   }));
 };
 
+
+/** Nome da nota sem o número ("Nota Explicativa 3: Estoques" → "Estoques"). */
+export const noteName = (noteTitle?: string): string | null => {
+  const m = noteTitle?.match(/^Nota Explicativa \d+:\s*(.*)$/);
+  return m ? m[1] : null;
+};
+
+/** Chave da nota: tabelas da mesma nota (mesmo nome antes de " – ") compartilham o número. */
+export const noteKey = (noteTitle?: string): string | null => {
+  const nome = noteName(noteTitle);
+  return nome === null ? null : nome.split(' – ')[0].trim();
+};
+
+/** Numeração automática das notas explicativas, na ordem do documento (altera os objetos recebidos). */
+export const renumberNotes = (tables: TableData[]): TableData[] => {
+  let numeroNota = 0;
+  let ultimaNota = '';
+  tables.forEach(t => {
+    const nome = noteName(t.noteTitle);
+    if (nome === null) return;
+    const chave = noteKey(t.noteTitle)!;
+    if (chave !== ultimaNota) numeroNota++;
+    ultimaNota = chave;
+    t.noteTitle = `Nota Explicativa ${numeroNota}: ${nome}`;
+  });
+  return tables;
+};

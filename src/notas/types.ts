@@ -19,6 +19,10 @@ export interface TableRow {
 }
 
 export interface TableData {
+  /** Identificador estável do bloco (nome da tabela sem o número). */
+  id?: string;
+  /** Tabela incluída pelo usuário. */
+  custom?: boolean;
   title: string;
   rows: TableRow[];
   total: TableRow;

@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "clean": "rm -rf dist",
     "lint": "tsc --noEmit",
-    "test": "tsx tests/dashboard.test.ts"
+    "test": "tsx tests/dashboard.test.ts && tsx tests/customTables.test.ts"
   },
   "dependencies": {
     "@google/genai": "^1.29.0",
